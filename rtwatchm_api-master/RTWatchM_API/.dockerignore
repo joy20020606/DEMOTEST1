@@ -1,0 +1,15 @@
+.git
+.gitignore
+bin/
+obj/
+out/
+*.user
+*.vs/
+.vscode/
+.idea/
+*.log
+logs/
+.DS_Store
+Thumbs.db
+**/packages/
+.nuget/

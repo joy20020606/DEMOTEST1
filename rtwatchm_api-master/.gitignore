@@ -1,0 +1,5 @@
+.vs/
+RTWatchM_API/bin/
+RTWatchM_API/obj/
+RTWatchM_API/content/
+.sonarqube/

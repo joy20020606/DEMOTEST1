@@ -1,0 +1,26 @@
+services:
+  rtwatch_m_api:
+    image: rtwatch_m_api:1.2.0-alpha02
+    restart: always
+    volumes:
+      - ./content:/app/content
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Staging
+      - DB_HOST=mariadb
+      - DB_PORT=3306
+      - DB_USER=rtwatchm_api
+      - DB_PWD=Femet-24246617
+      - TOKEN_ISSUER=api.local
+      - TOKEN_AUDIENCE=api.local
+      - TOKEN_KEY=cf33b4cb1655049cdbfed97c2d717ed4
+      - TOKEN_EXPIRE_SEC=432000
+      - REFRESH_TOKEN_EXPIRE_DAY=1.5
+      - IP_WHITELIST=192.168.8.0/24
+      - SECRET_KEY=bbc075ab6c781911d345ed16d446ac16
+      - GROUP_NO=app_user_group
+    networks:
+      - net
+networks:
+  net:
+      name: nginx-net
+      external: true

@@ -1,0 +1,67 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<RootNamespace>RTWatchM_API</RootNamespace>
+		<Version>1.2.1</Version>
+		<NoWarn>1591;219;1701;1702;1705;8618;8602;8625</NoWarn>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+		<DocumentationFile>bin\$(Configuration)\$(TargetFramework)\RTWatchM_API.xml</DocumentationFile>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+		<DocumentationFile>bin\$(Configuration)\$(TargetFramework)\RTWatchM_API.xml</DocumentationFile>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <Compile Remove="content\**" />
+	  <Content Remove="content\**" />
+	  <EmbeddedResource Remove="content\**" />
+	  <None Remove="content\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Content Include="TzWorld\**\*.*">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Compile Remove="Controllers\AccountController.cs" />
+	</ItemGroup>
+
+
+
+	<ItemGroup>
+		<PackageReference Include="AutoMapper" Version="13.0.1" />
+		<PackageReference Include="Hanson.Common.Extensions" Version="2.0.1" />
+		<PackageReference Include="Hanson.Common.GeoTimeZone" Version="1.0.0">
+			<Aliases>GeoTimeZone</Aliases>
+		</PackageReference>		
+		<PackageReference Include="Hanson.Common.HttpUtils" Version="2.0.0" />
+		<PackageReference Include="Hanson.NLog.Config" Version="2.0.0" />
+		<PackageReference Include="IPNetwork2" Version="3.0.667" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.11" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.11" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.11">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="8.0.2" />
+		<PackageReference Include="StackExchange.Redis" Version="2.8.31" />
+		<PackageReference Include="Swashbuckle.AspNetCore.Newtonsoft" Version="7.1.0" />
+		<PackageReference Include="Swashbuckle.AspNetCore.Swagger" Version="7.1.0" />
+		<PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="7.1.0" />
+	</ItemGroup>
+
+
+
+	<ItemGroup>
+	  <Folder Include="SqlSchema\" />
+	</ItemGroup>
+
+</Project>
